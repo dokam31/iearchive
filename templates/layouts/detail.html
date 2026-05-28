@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ layout.title }} · 상세 보기{% endblock %}
+{% block content %}
+
+<a href="{% url 'layout_list' %}" class="back-link">← 목록으로 돌아가기</a>
+
+<div class="detail-grid">
+  <!-- 좌: 크게 보는 이미지 -->
+  <div class="detail-image">
+    <img src="{{ layout.image.url }}" alt="{{ layout.title }}">
+    <p class="detail-hint">레이아웃의 앞·뒤·좌·우 공정 배치를 확인하세요. (위 → 아래, 좌 → 우 흐름)</p>
+  </div>
+
+  <!-- 우: 정보 패널 -->
+  <div class="detail-panel">
+    <h1>{{ layout.title }}</h1>
+    <p class="summary">{{ layout.summary }}</p>
+
+    <div class="detail-tags">
+      <span class="tag">{{ layout.get_industry_display }}</span>
+      <span class="tag slate">{{ layout.get_line_type_display }}</span>
+      <span class="tag amber">{{ layout.get_scale_display }}</span>
+    </div>
+
+    {% if layout.description %}
+      <div class="section">
+        <h3>개요</h3>
+        <p class="desc">{{ layout.description }}</p>
+      </div>
+    {% endif %}
+
+    {% if layout.flow_list %}
+      <div class="section">
+        <h3>공정 순서도 (Flow)</h3>
+        <div class="flow">
+          {% for step in layout.flow_list %}
+            <span class="flow-step">{{ step }}</span>
+            {% if not forloop.last %}<span class="flow-arrow">→</span>{% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if layout.equipment_list %}
+      <div class="section">
+        <h3>표준 설비 리스트</h3>
+        <ul class="equip-list">
+          {% for item in layout.equipment_list %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if layout.takt_time %}
+      <div class="section">
+        <h3>예상 타크 타임 (Takt Time)</h3>
+        <div class="takt-box"><strong>⏱</strong> {{ layout.takt_time }}</div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

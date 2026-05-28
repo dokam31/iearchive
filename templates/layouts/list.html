@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}레이아웃 목록 · 제조 라인 레이아웃 아카이브{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <h1>표준 IE 라인 레이아웃</h1>
+  <p>키워드로 검색하거나, 산업군·라인 형태·규모로 필터링해 우리 공장과 가장 비슷한 베이스라인을 찾아보세요.</p>
+</div>
+
+<!-- 검색창 (GET 방식: 필터와 함께 동작) -->
+<form method="get" id="filterForm">
+  <div class="search-bar">
+    <input type="text" name="q" value="{{ keyword }}"
+           placeholder="예) 재봉, 컨베이어, 셀 방식, U자형 ...">
+    <button type="submit" class="btn-primary">검색</button>
+  </div>
+
+  <div class="shell">
+    <!-- 좌측 필터 패널 -->
+    <aside class="filters">
+      <div class="filter-group">
+        <h3>산업군</h3>
+        {% for value, label in industry_choices %}
+          <label class="facet">
+            <input type="checkbox" name="industry" value="{{ value }}"
+              {% if value in selected_industries %}checked{% endif %}
+              onchange="document.getElementById('filterForm').submit()">
+            {{ label }}
+          </label>
+        {% endfor %}
+      </div>
+
+      <div class="filter-group">
+        <h3>라인 형태</h3>
+        {% for value, label in line_type_choices %}
+          <label class="facet">
+            <input type="checkbox" name="line_type" value="{{ value }}"
+              {% if value in selected_line_types %}checked{% endif %}
+              onchange="document.getElementById('filterForm').submit()">
+            {{ label }}
+          </label>
+        {% endfor %}
+      </div>
+
+      <div class="filter-group">
+        <h3>규모</h3>
+        {% for value, label in scale_choices %}
+          <label class="facet">
+            <input type="checkbox" name="scale" value="{{ value }}"
+              {% if value in selected_scales %}checked{% endif %}
+              onchange="document.getElementById('filterForm').submit()">
+            {{ label }}
+          </label>
+        {% endfor %}
+      </div>
+
+      <div class="filter-actions">
+        <button type="submit" class="btn-primary">필터 적용</button>
+        <a href="{% url 'layout_list' %}" class="btn-reset">전체 초기화</a>
+      </div>
+    </aside>
+
+    <!-- 결과 그리드 -->
+    <section>
+      <div class="result-meta">총 <strong>{{ total }}</strong>개의 레이아웃</div>
+      <div class="grid">
+        {% for layout in layouts %}
+          <a href="{% url 'layout_detail' layout.pk %}" class="card">
+            <div class="card-img">
+              <img src="{{ layout.image.url }}" alt="{{ layout.title }}">
+            </div>
+            <div class="card-body">
+              <h2>{{ layout.title }}</h2>
+              <p>{{ layout.summary }}</p>
+              <div class="tags">
+                <span class="tag">{{ layout.get_industry_display }}</span>
+                <span class="tag slate">{{ layout.get_line_type_display }}</span>
+                <span class="tag amber">{{ layout.get_scale_display }}</span>
+              </div>
+            </div>
+          </a>
+        {% empty %}
+          <div class="empty">조건에 맞는 레이아웃이 없습니다. 검색어나 필터를 바꿔보세요.</div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</form>
+
+{% endblock %}

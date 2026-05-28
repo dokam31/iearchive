@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}제조 라인 레이아웃 아카이브{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a href="{% url 'layout_list' %}" class="brand">
+      <span class="brand-mark">▤</span>
+      <span class="brand-text">제조 라인 레이아웃 <strong>아카이브</strong></span>
+    </a>
+    <nav class="topnav">
+      {% if user.is_authenticated %}
+        <span class="user-chip">{{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}" class="logout-form">
+          {% csrf_token %}
+          <button type="submit" class="btn-ghost">로그아웃</button>
+        </form>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    제조 라인 레이아웃 아카이브 · IE Standard Layout Library
+  </footer>
+</body>
+</html>
